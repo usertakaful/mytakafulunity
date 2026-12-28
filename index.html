@@ -204,41 +204,120 @@ footer {
   <div class="card">
     <p>Jawab semua soalan berikut untuk menguji pengetahuan anda.</p>
     <form id="quizForm">
-      <div class="question">
-        <b>1. Apakah maksud takaful?</b>
-        <label><input type="radio" name="q1" value="a"> Sistem perjudian</label>
-        <label><input type="radio" name="q1" value="b"> Sistem saling membantu dan perlindungan</label>
-        <label><input type="radio" name="q1" value="c"> Sistem pinjaman wang</label>
-      </div>
-      <div class="question">
-        <b>2. Apakah maksud Ta'awun?</b>
-        <label><input type="radio" name="q2" value="a"> Persaingan</label>
-        <label><input type="radio" name="q2" value="b"> Keuntungan</label>
-        <label><input type="radio" name="q2" value="c"> Saling membantu</label>
-      </div>
-      <div class="question">
-        <b>3. Apakah maksud Tabarru'?</b>
-        <label><input type="radio" name="q3" value="a"> Sumbangan derma</label>
-        <label><input type="radio" name="q3" value="b"> Faedah pinjaman</label>
-        <label><input type="radio" name="q3" value="c"> Jual beli saham</label>
-      </div>
-      <div class="question">
-        <b>4. Takaful keluarga memberi perlindungan berkaitan apa?</b>
-        <label><input type="radio" name="q4" value="a"> Peralatan pejabat sahaja</label>
-        <label><input type="radio" name="q4" value="b"> Kehidupan dan kematian</label>
-        <label><input type="radio" name="q4" value="c"> Perdagangan sahaja</label>
-      </div>
-      <div class="question">
-        <b>5. Takaful beroperasi berdasarkan prinsip apa?</b>
-        <label><input type="radio" name="q5" value="a"> Riba</label>
-        <label><input type="radio" name="q5" value="b"> Perjudian</label>
-        <label><input type="radio" name="q5" value="c"> Pematuhan Syariah</label>
-      </div>
-      <button class="action" type="submit">Semak Jawapan</button>
-    </form>
+  
+<section id="quiz" class="page">
+  <h2>Kuiz Interaktif MyTakaful</h2>
+  <div class="card">
+    <p>Jawab 20 soalan untuk menguji pengetahuan anda tentang industri takaful.</p>
+    <div id="quizProgress">Soalan 1 daripada 20</div>
+    <div style="background:#ddd;height:8px;border-radius:10px;margin:10px 0 20px">
+      <div id="progressBar" style="background:#d4af37;height:8px;width:5%;border-radius:10px"></div>
+    </div>
+    <div id="quizArea"></div>
+    <div id="quizFeedback" class="result" hidden></div>
+    <button class="action" id="nextQuestion" type="button" disabled>Soalan Seterusnya</button>
     <div id="quizResult" class="result" hidden></div>
+    <button class="action" id="retryQuiz" type="button" hidden>Cuba Semula</button>
   </div>
 </section>
+
+<script>
+const quizQuestions = [
+{q:"Apakah maksud takaful?",o:["Sistem perjudian","Sistem saling membantu dan perlindungan","Sistem pinjaman wang","Sistem jual beli"],a:1,e:"Takaful ialah sistem perlindungan berdasarkan konsep saling membantu."},
+{q:"Apakah maksud Ta'awun?",o:["Persaingan","Keuntungan","Saling membantu","Perdagangan"],a:2,e:"Ta'awun bermaksud saling membantu."},
+{q:"Apakah maksud Tabarru'?",o:["Sumbangan derma","Faedah pinjaman","Jual beli saham","Hutang"],a:0,e:"Tabarru' ialah sumbangan yang diberikan secara sukarela."},
+{q:"Takaful keluarga memberi perlindungan berkaitan apa?",o:["Peralatan pejabat","Kehidupan dan kematian","Perdagangan sahaja","Kenderaan sahaja"],a:1,e:"Takaful keluarga menyediakan perlindungan berkaitan kehidupan."},
+{q:"Takaful beroperasi berdasarkan prinsip apa?",o:["Riba","Perjudian","Pematuhan Syariah","Penipuan"],a:2,e:"Operasi takaful perlu mematuhi prinsip Syariah."},
+{q:"Apakah tujuan utama takaful?",o:["Menggalakkan hutang","Memberikan perlindungan kewangan","Meningkatkan perjudian","Menghapuskan simpanan"],a:1,e:"Takaful membantu peserta menghadapi risiko kewangan."},
+{q:"Siapakah yang menyertai skim takaful?",o:["Peserta","Peniaga sahaja","Kerajaan sahaja","Pekerja bank sahaja"],a:0,e:"Individu yang menyertai skim takaful dikenali sebagai peserta."},
+{q:"Apakah fungsi pengendali takaful?",o:["Menguruskan skim takaful","Menentukan agama peserta","Menjual saham sahaja","Memberikan pinjaman riba"],a:0,e:"Pengendali takaful menguruskan operasi dan dana takaful."},
+{q:"Apakah yang dimaksudkan dengan risiko?",o:["Keuntungan pasti","Kemungkinan berlakunya kerugian","Simpanan tetap","Pendapatan bulanan"],a:1,e:"Risiko merujuk kepada kemungkinan berlakunya sesuatu kerugian."},
+{q:"Apakah contoh takaful am?",o:["Takaful motor","Takaful pendidikan sahaja","Takaful persaraan sahaja","Takaful keluarga"],a:0,e:"Takaful motor merupakan contoh perlindungan takaful am."},
+{q:"Apakah tujuan dana Tabarru'?",o:["Membayar tuntutan peserta","Membeli saham peribadi","Membayar hutang peserta lain","Membiayai perjudian"],a:0,e:"Dana Tabarru' digunakan untuk membantu membayar tuntutan peserta yang layak."},
+{q:"Apakah maksud Riba?",o:["Saling membantu","Derma sukarela","Pertambahan yang dilarang dalam transaksi tertentu","Perkongsian risiko"],a:2,e:"Riba ialah unsur yang dilarang dalam kewangan Islam."},
+{q:"Apakah maksud Gharar?",o:["Ketidakpastian berlebihan dalam kontrak","Sumbangan sukarela","Keuntungan perniagaan","Perlindungan keluarga"],a:0,e:"Gharar merujuk kepada ketidakpastian berlebihan dalam urus niaga."},
+{q:"Apakah maksud Maysir?",o:["Simpanan","Perjudian","Derma","Perlindungan"],a:1,e:"Maysir bermaksud perjudian atau unsur pertaruhan."},
+{q:"Apakah peranan Majlis Penasihat Syariah?",o:["Memantau pematuhan Syariah","Menentukan harga makanan","Menguruskan sekolah","Mengeluarkan mata wang"],a:0,e:"Penasihat Syariah memastikan operasi mematuhi prinsip Syariah."},
+{q:"Apakah yang dimaksudkan dengan tuntutan takaful?",o:["Permohonan bayaran manfaat apabila berlaku kejadian dilindungi","Permohonan pinjaman","Pembelian saham","Pembayaran cukai"],a:0,e:"Tuntutan dibuat untuk mendapatkan manfaat apabila berlaku kejadian yang dilindungi."},
+{q:"Mengapakah peserta membayar sumbangan takaful?",o:["Untuk menyertai perlindungan takaful","Untuk berjudi","Untuk membayar faedah pinjaman","Untuk membeli saham"],a:0,e:"Sumbangan membolehkan peserta menyertai skim perlindungan takaful."},
+{q:"Apakah contoh perlindungan takaful keluarga?",o:["Perlindungan kematian","Perlindungan kerosakan komputer pejabat sahaja","Perlindungan stok kedai sahaja","Perlindungan tanaman sahaja"],a:0,e:"Perlindungan kematian merupakan antara manfaat takaful keluarga."},
+{q:"Apakah kelebihan konsep saling membantu dalam takaful?",o:["Peserta membantu peserta lain ketika ditimpa musibah","Peserta bersaing mendapatkan hutang","Peserta menanggung risiko secara bersendirian","Peserta diwajibkan berjudi"],a:0,e:"Konsep saling membantu membolehkan peserta berkongsi tanggungjawab menghadapi risiko."},
+{q:"Apakah matlamat utama kewangan Islam?",o:["Menggalakkan riba","Mengutamakan perjudian","Menjalankan urusan kewangan secara adil dan patuh Syariah","Menghapuskan semua bentuk perniagaan"],a:2,e:"Kewangan Islam menekankan keadilan dan pematuhan kepada prinsip Syariah."}
+];
+
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+const quizArea = document.getElementById("quizArea");
+const feedback = document.getElementById("quizFeedback");
+const nextBtn = document.getElementById("nextQuestion");
+const result = document.getElementById("quizResult");
+const retryBtn = document.getElementById("retryQuiz");
+
+function showQuestion() {
+  answered = false;
+  const q = quizQuestions[currentQuestion];
+  document.getElementById("quizProgress").textContent =
+    `Soalan ${currentQuestion+1} daripada ${quizQuestions.length}`;
+  document.getElementById("progressBar").style.width =
+    `${((currentQuestion+1)/quizQuestions.length)*100}%`;
+
+  quizArea.innerHTML = `<h3>${currentQuestion+1}. ${q.q}</h3>` +
+    q.o.map((option,i) =>
+      `<label style="display:block;margin:12px 0;cursor:pointer">
+        <input type="radio" name="answer" value="${i}"> ${option}
+      </label>`
+    ).join("");
+
+  feedback.hidden = true;
+  nextBtn.disabled = true;
+  nextBtn.textContent = currentQuestion === quizQuestions.length-1
+    ? "Lihat Keputusan" : "Soalan Seterusnya";
+}
+
+quizArea.addEventListener("change", function(event) {
+  if (event.target.name !== "answer" || answered) return;
+  answered = true;
+  const selected = Number(event.target.value);
+  const q = quizQuestions[currentQuestion];
+  const correct = selected === q.a;
+  if (correct) score++;
+
+  feedback.hidden = false;
+  feedback.textContent = (correct ? "Betul! " : "Belum tepat. ") + q.e;
+  feedback.style.color = correct ? "green" : "red";
+  nextBtn.disabled = false;
+});
+
+nextBtn.addEventListener("click", function() {
+  if (!answered) return;
+  if (currentQuestion < quizQuestions.length-1) {
+    currentQuestion++;
+    showQuestion();
+  } else {
+    quizArea.hidden = true;
+    feedback.hidden = true;
+    nextBtn.hidden = true;
+    result.hidden = false;
+    result.textContent = `Kuiz selesai! Markah anda: ${score}/20 (${score*5}%).`;
+    retryBtn.hidden = false;
+  }
+});
+
+retryBtn.addEventListener("click", function() {
+  currentQuestion = 0;
+  score = 0;
+  quizArea.hidden = false;
+  nextBtn.hidden = false;
+  result.hidden = true;
+  retryBtn.hidden = true;
+  showQuestion();
+});
+
+showQuestion();
+</script>
+ 
 
 <section id="calculator" class="page">
   <h2>Kalkulator Simulasi Takaful</h2>
