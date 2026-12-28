@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10233f">
+<meta name="description" content="MyTakaful - Aplikasi pendidikan industri takaful.">
+<link rel="manifest" href="manifest.json">
+<title>MyTakaful | Kenali Takaful</title>
+
+<style>
+:root {
+  --navy:#10233f;
+  --navy2:#19395d;
+  --gold:#d9ad52;
+  --white:#ffffff;
+  --bg:#f4f6fa;
+  --text:#243247;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+header {
+  background:var(--navy);
+  color:white;
+  padding:22px 6%;
+}
+.brand {font-size:25px;font-weight:bold}
+.brand span {color:var(--gold)}
+header p {margin:7px 0 0;color:#dce5f1}
+nav {
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:12px 5%;
+  background:white;
+  position:sticky;
+  top:0;
+  z-index:10;
+  box-shadow:0 2px 8px #0001;
+}
+nav button {
+  border:0;
+  border-radius:20px;
+  padding:11px 16px;
+  background:#edf0f5;
+  color:var(--navy);
+  font-weight:bold;
+  white-space:nowrap;
+  cursor:pointer;
+}
+nav button.active {background:var(--navy);color:white}
+main {max-width:1050px;margin:auto;padding:25px 18px 50px}
+.page {display:none}
+.page.active {display:block}
+.hero {
+  background:linear-gradient(130deg,var(--navy),var(--navy2));
+  color:white;
+  padding:38px 28px;
+  border-radius:18px;
+}
+.hero h1 {font-size:32px;margin:0 0 12px}
+.hero p {line-height:1.7;color:#e3eaf3}
+.gold {color:var(--gold)}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:15px;
+  margin-top:20px;
+}
+.card {
+  background:white;
+  padding:22px;
+  border-radius:14px;
+  box-shadow:0 3px 12px #0000000b;
+  margin-bottom:15px;
+}
+.card h3 {color:var(--navy);margin-top:0}
+.icon {font-size:30px}
+h2 {color:var(--navy)}
+p,li {line-height:1.7}
+button,.action {cursor:pointer}
+.action {
+  border:0;
+  background:var(--gold);
+  color:var(--navy);
+  padding:12px 20px;
+  border-radius:9px;
+  font-weight:bold;
+  margin-top:10px;
+}
+input,select {
+  width:100%;
+  padding:12px;
+  border:1px solid #ccd3df;
+  border-radius:8px;
+  margin:8px 0 15px;
+  font-size:16px;
+}
+label {font-weight:bold;color:var(--navy)}
+.question {padding:15px 0;border-bottom:1px solid #eee}
+.question label {display:block;margin:8px 0;font-weight:normal;color:var(--text)}
+.result {
+  background:#f0f4fa;
+  padding:15px;
+  border-radius:10px;
+  margin-top:15px;
+}
+table {width:100%;border-collapse:collapse;background:white}
+th,td {padding:13px;border:1px solid #e0e4eb;text-align:left}
+th {background:var(--navy);color:white}
+footer {
+  text-align:center;
+  background:var(--navy);
+  color:white;
+  padding:25px;
+}
+.small {font-size:13px;color:#657287}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="brand">My<span>Takaful</span></div>
+  <p>Kenali, Fahami dan Terokai Industri Takaful</p>
+</header>
+
+<nav>
+  <button class="active" onclick="showPage('home',this)">Utama</button>
+  <button onclick="showPage('info',this)">Maklumat Takaful</button>
+  <button onclick="showPage('quiz',this)">Kuiz</button>
+  <button onclick="showPage('calculator',this)">Kalkulator</button>
+  <button onclick="showPage('compare',this)">Perbandingan</button>
+</nav>
+
+<main>
+
+<section id="home" class="page active">
+  <div class="hero">
+    <h1>Selamat Datang ke <span class="gold">MyTakaful</span></h1>
+    <p>Platform pendidikan untuk mengenali konsep, prinsip dan kepentingan takaful dalam kehidupan seharian.</p>
+    <button class="action" onclick="showPage('info',document.querySelectorAll('nav button')[1])">Mula Belajar</button>
+  </div>
+
+  <h2>Terokai MyTakaful</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="icon">📚</div>
+      <h3>Maklumat Takaful</h3>
+      <p>Pelajari definisi, konsep dan jenis-jenis takaful.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📝</div>
+      <h3>Kuiz Interaktif</h3>
+      <p>Uji pengetahuan anda tentang takaful.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🧮</div>
+      <h3>Kalkulator</h3>
+      <p>Buat simulasi sumbangan takaful.</p>
+    </div>
+    <div class="card">
+      <div class="icon">⚖️</div>
+      <h3>Perbandingan</h3>
+      <p>Kenali perbezaan takaful dan insurans konvensional.</p>
+    </div>
+  </div>
+</section>
+
+<section id="info" class="page">
+  <h2>Maklumat Takaful</h2>
+  <div class="card">
+    <h3>Apakah Takaful?</h3>
+    <p>Takaful ialah suatu sistem perlindungan berasaskan prinsip kerjasama dan saling membantu antara peserta. Peserta menyumbang ke dalam dana bagi membantu peserta lain yang mengalami musibah atau kerugian yang dilindungi.</p>
+  </div>
+  <div class="card">
+    <h3>Prinsip Utama Takaful</h3>
+    <ul>
+      <li><b>Ta'awun:</b> Saling membantu antara satu sama lain.</li>
+      <li><b>Tabarru':</b> Sumbangan yang diberikan sebagai derma untuk membantu peserta lain.</li>
+      <li><b>Perkongsian risiko:</b> Risiko dikongsi bersama melalui dana takaful.</li>
+      <li><b>Patuh Syariah:</b> Operasi takaful perlu mematuhi prinsip Syariah.</li>
+    </ul>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h3>Takaful Keluarga</h3>
+      <p>Memberikan perlindungan berkaitan kehidupan, kematian dan manfaat lain mengikut sijil takaful.</p>
+    </div>
+    <div class="card">
+      <h3>Takaful Am</h3>
+      <p>Memberikan perlindungan terhadap risiko seperti kenderaan, rumah dan harta benda mengikut perlindungan yang dipilih.</p>
+    </div>
+  </div>
+</section>
+
+<section id="quiz" class="page">
+  <h2>Kuiz Interaktif</h2>
+  <div class="card">
+    <p>Jawab semua soalan berikut untuk menguji pengetahuan anda.</p>
+    <form id="quizForm">
+      <div class="question">
+        <b>1. Apakah maksud takaful?</b>
+        <label><input type="radio" name="q1" value="a"> Sistem perjudian</label>
+        <label><input type="radio" name="q1" value="b"> Sistem saling membantu dan perlindungan</label>
+        <label><input type="radio" name="q1" value="c"> Sistem pinjaman wang</label>
+      </div>
+      <div class="question">
+        <b>2. Apakah maksud Ta'awun?</b>
+        <label><input type="radio" name="q2" value="a"> Persaingan</label>
+        <label><input type="radio" name="q2" value="b"> Keuntungan</label>
+        <label><input type="radio" name="q2" value="c"> Saling membantu</label>
+      </div>
+      <div class="question">
+        <b>3. Apakah maksud Tabarru'?</b>
+        <label><input type="radio" name="q3" value="a"> Sumbangan derma</label>
+        <label><input type="radio" name="q3" value="b"> Faedah pinjaman</label>
+        <label><input type="radio" name="q3" value="c"> Jual beli saham</label>
+      </div>
+      <div class="question">
+        <b>4. Takaful keluarga memberi perlindungan berkaitan apa?</b>
+        <label><input type="radio" name="q4" value="a"> Peralatan pejabat sahaja</label>
+        <label><input type="radio" name="q4" value="b"> Kehidupan dan kematian</label>
+        <label><input type="radio" name="q4" value="c"> Perdagangan sahaja</label>
+      </div>
+      <div class="question">
+        <b>5. Takaful beroperasi berdasarkan prinsip apa?</b>
+        <label><input type="radio" name="q5" value="a"> Riba</label>
+        <label><input type="radio" name="q5" value="b"> Perjudian</label>
+        <label><input type="radio" name="q5" value="c"> Pematuhan Syariah</label>
+      </div>
+      <button class="action" type="submit">Semak Jawapan</button>
+    </form>
+    <div id="quizResult" class="result" hidden></div>
+  </div>
+</section>
+
+<section id="calculator" class="page">
+  <h2>Kalkulator Simulasi Takaful</h2>
+  <div class="card">
+    <p>Masukkan jumlah sumbangan bulanan untuk melihat anggaran jumlah sumbangan bagi tempoh yang dipilih.</p>
+    <label>Sumbangan bulanan (RM)</label>
+    <input type="number" id="monthly" min="0" step="0.01" placeholder="Contoh: 100">
+    <label>Tempoh (tahun)</label>
+    <select id="years">
+      <option value="1">1 tahun</option>
+      <option value="5">5 tahun</option>
+      <option value="10">10 tahun</option>
+      <option value="20">20 tahun</option>
+      <option value="30">30 tahun</option>
+    </select>
+    <button class="action" onclick="calculate()">Kira Simulasi</button>
+    <div id="calcResult" class="result" hidden></div>
+    <p class="small">Nota: Ini hanyalah simulasi pendidikan berdasarkan nilai yang dimasukkan pengguna. Ia bukan sebut harga, kadar sebenar atau tawaran daripada pengendali takaful.</p>
+  </div>
+</section>
+
+<section id="compare" class="page">
+  <h2>Perbandingan Takaful dan Insurans Konvensional</h2>
+  <div class="card" style="overflow-x:auto">
+    <table>
+      <tr><th>Aspek</th><th>Takaful</th><th>Insurans Konvensional</th></tr>
+      <tr><td>Asas operasi</td><td>Prinsip Syariah</td><td>Kontrak insurans konvensional</td></tr>
+      <tr><td>Konsep risiko</td><td>Perkongsian risiko</td><td>Pemindahan risiko kepada syarikat insurans</td></tr>
+      <tr><td>Konsep sumbangan</td><td>Sumbangan peserta termasuk konsep Tabarru'</td><td>Premium dibayar berdasarkan kontrak polisi</td></tr>
+      <tr><td>Pelaburan</td><td>Pelaburan perlu mematuhi Syariah</td><td>Tertakluk kepada dasar pelaburan syarikat</td></tr>
+      <tr><td>Pengawasan</td><td>Mempunyai pengawasan Syariah</td><td>Tiada keperluan pengawasan Syariah</td></tr>
+    </table>
+  </div>
+  <p class="small">Nota: Jadual ini menerangkan perbezaan umum. Ciri sebenar bergantung pada produk, kontrak dan pengendali masing-masing.</p>
+</section>
+
+</main>
+
+<footer>
+  <b>MyTakaful</b>
+  <p>Platform Pendidikan Industri Takaful</p>
+  <p class="small">Dibangunkan untuk tujuan pembelajaran dan kesedaran.</p>
+</footer>
+
+<script>
+function showPage(id,button) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  if(button) button.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+document.getElementById('quizForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const answers={q1:'b',q2:'c',q3:'a',q4:'b',q5:'c'};
+  let score=0;
+  for(const q in answers){
+    const selected=document.querySelector('input[name="'+q+'"]:checked');
+    if(selected && selected.value===answers[q]) score++;
+  }
+  const result=document.getElementById('quizResult');
+  result.hidden=false;
+  result.innerHTML='<h3>Keputusan Kuiz</h3><b>Markah anda: '+score+'/5</b><p>'+(score===5?'Tahniah! Semua jawapan betul.':'Teruskan belajar dan cuba lagi!')+'</p>';
+});
+
+function calculate(){
+  const monthly=Number(document.getElementById('monthly').value);
+  const years=Number(document.getElementById('years').value);
+  const result=document.getElementById('calcResult');
+  if(!Number.isFinite(monthly)||monthly<=0){
+    result.hidden=false;
+    result.textContent='Sila masukkan jumlah sumbangan bulanan yang sah.';
+    return;
+  }
+  const total=monthly*12*years;
+  result.hidden=false;
+  result.innerHTML='<h3>Hasil Simulasi</h3><p>Sumbangan bulanan: RM '+monthly.toFixed(2)+'</p><p>Tempoh: '+years+' tahun</p><h2>RM '+total.toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2})+'</h2><p>Anggaran jumlah sumbangan sepanjang tempoh tersebut.</p>';
+}
+
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  });
+}
+</script>
+</body>
+</html>
