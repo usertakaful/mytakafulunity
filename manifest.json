@@ -1,0 +1,11 @@
+
+{
+  "name": "MyTakaful",
+  "short_name": "MyTakaful",
+  "description": "Aplikasi Pendidikan Industri Takaful",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fa",
+  "theme_color": "#10233f",
+  "orientation": "portrait"
+}
